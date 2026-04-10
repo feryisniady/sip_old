@@ -1,0 +1,369 @@
+
+
+
+	<ol class="breadcrumb float-xl-right">
+		<li class="breadcrumb-item"><a href="javascript:;">Home</a></li>
+		<li class="breadcrumb-item active"><?php echo anchor($this->uri->segment(1),$title);?></li>
+	</ol>
+	<h1 class="page-header"><small><?php echo anchor($this->uri->segment(1),$title);?></small></h1>
+	<div class="panel panel-inverse">
+		<div class="panel-heading">
+				<div class="panel-heading-btn">
+					<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-default" data-click="panel-expand"><i class="fa fa-expand"></i></a>
+					<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-success" data-click="panel-reload"><i class="fa fa-redo"></i></a>
+					<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-warning" data-click="panel-collapse"><i class="fa fa-minus"></i></a>
+					<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" data-click="panel-remove"><i class="fa fa-times"></i></a>
+				</div>
+		</div>
+		
+		<div class="panel-body">
+		
+		<?php
+			if($this->session->flashdata('sukses')) 
+			{
+				echo '<div class="alert alert-success">';
+				echo $this->session->flashdata('sukses');
+				echo '</div>';
+			}
+				// Error
+				echo validation_errors('<div class="alert alert-success">','</div>');
+		?>
+		
+		
+		<?php
+			echo form_open_multipart($this->uri->segment(1).'/post');
+		?>
+		<?php 
+			$id_st  	 		=  $this->uri->segment(3);
+			$tujuan_satker  	 =  $this->uri->segment(4);
+			$tahun  	 =  $this->uri->segment(5);
+			echo  $this->session->flashdata('pesan'); 
+		?>			
+
+		<?php {  ?>
+		
+		<input type="hidden" name="id_st" value="<?php echo $id_st ?>"/>
+		<input type="hidden" name="tahun" value="<?php echo $tahun ?>"/>
+		
+		
+		<table class="table table-bordered">
+		<?php 	foreach ($record_kp as $kp) { ?>
+          <tr>
+            <td colspan="15">&nbsp;</td>
+            <td width="55"><div align="center"><strong>KM 4</strong></div></td>
+          </tr>
+          <tr>
+            <td colspan="16"><div align="center"><strong>LEMBAR PERENCANAAN PENGAWASAN</strong></div></td>
+          </tr>
+          <tr>
+            <td width="20">1.</td>
+            <td width="30">&nbsp;</td>
+            <td width="393">Dasar Penugasan</td>
+            <td width="10">:</td>
+            <td width="476" colspan="12">
+				<input type="text" name="dasar_penugasan" class="form-control" value="PKPT Nomor <?php echo $kp->no_pkpt;?><?php echo $tahun ?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>2.</td>
+            <td>&nbsp;</td>
+            <td>Jenis Penugasan</td>
+            <td>:</td>
+			 <td width="476" colspan="12">
+				<input type="text" name="jenis_penugasan" class="form-control" value="<?php echo $kp->kegiatan;?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>3.</td>
+            <td>&nbsp;</td>
+            <td>Tujuan Pengawasan</td>
+            <td>:</td>
+			<td width="476" colspan="12">
+				<input type="text" name="tujuan_pengawasan" class="form-control" value="<?php echo $kp->tujuan;?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>4.</td>
+            <td>&nbsp;</td>
+            <td>Sasaran/Ruang Lingkup</td>
+            <td>:</td>
+			<td width="476" colspan="12">
+				<textarea name='sasaran' class="form-control" rows="3" readonly ><?php echo $kp->sasaran;?></textarea>
+			</td>
+          </tr>
+          <tr>
+            <td>5.</td>
+            <td>&nbsp;</td>
+            <td>Periode Pengawasan</td>
+            <td>:</td>
+			<td width="476" colspan="12">
+				<div class="col-lg-8">
+					<div class="row row-space-10">
+						<div class="col-xs-5 mb-1 mb-sm-0">
+							<input type="text" class="form-control" value="<?php echo tgl_indo($kp->start);?>" readonly />
+							<input type="hidden" name="start" class="form-control" value="<?php echo $kp->start; ?>"/>
+						</div>
+						<div class="col-xs-1 mb-1 mb-sm-0">s.d</div>
+						<div class="col-xs-5">
+							<input type="text" class="form-control" value="<?php echo tgl_indo($kp->end);?>" readonly />
+							<input type="hidden" name="end" class="form-control" value="<?php echo $kp->end; ?>"/>
+						</div>
+					</div>
+				</div>
+			</td>
+          </tr>
+          <tr>
+            <td>6.</td>
+            <td>&nbsp;</td>
+            <td>Objek Pengawasan </td>
+            <td>:</td>
+            <td colspan="12">
+				<input type="text" class="form-control" value="<?php echo satker($kp->tujuan_satker);?>" readonly />
+				<input type="hidden" name="tujuan_satker" class="form-control" value="<?php echo $kp->tujuan_satker;?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>7.</td>
+            <td>&nbsp;</td>
+            <td>Alamat</td>
+            <td>:</td>
+			<td width="476" colspan="12">
+				<textarea name='alamat' class="form-control" rows="3" readonly ><?php echo $kp->alamat;?></textarea>
+			</td>
+          </tr>
+          <tr>
+            <td>8.</td>
+            <td>&nbsp;</td>
+            <td>Nomor Kartu Penugasan </td>
+            <td>:</td>
+			<td width="476" colspan="12">
+				<input type="text" name="no_kp" class="form-control" value="KP- 094/<?php echo $kp->no_kp;?>/434.100/<?php echo $tahun ?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>9.</td>
+            <td>&nbsp;</td>
+            <td>Auditor</td>
+            <td>&nbsp;</td>
+            <td colspan="12">&nbsp;</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td>-</td>
+            <td>Pengendali Teknis </td>
+            <td>&nbsp;</td>
+			<td colspan="12">
+				<input type="text" class="form-control" value="<?php echo pegawai ($kp->dalnis);?>" readonly />
+				<input type="hidden" name="dalnis" class="form-control" value="<?php echo $kp->dalnis;?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td>-</td>
+            <td>Ketua Tim </td>
+            <td>&nbsp;</td>
+			<td colspan="12">
+				<input type="text" class="form-control" value="<?php echo pegawai ($kp->nip);?>" readonly />
+				<input type="hidden" name="ketua_tim" class="form-control" value="<?php echo $kp->nip;?>" readonly />
+			</td>
+          </tr>
+          <tr>
+            <td>10.</td>
+            <td>&nbsp;</td>
+            <td>Status Ketua Tim Pada Penugasan Sebelumnya</td>
+            <td>&nbsp;</td>
+            <td colspan="12">
+				<select class="form-control" name="status_ketua_tim" >																	
+					<?php foreach ($status_kt as $d) { ?>
+						<option value="<?php echo $d['status']?>"> <?php echo $d['status']?>&nbsp;(<?php echo $d['keterangan']?>)</option>
+					<?php } ?>		
+				</select>	
+			</td>
+          </tr>
+          <tr>
+            <td>11.</td>
+            <td>&nbsp;</td>
+            <td>Disetujui Irban Wilayah</td>
+            <td>&nbsp;</td>
+            <td colspan="12">
+				<select class="form-control" name="irban_wil" >																	
+					<?php foreach ($irban as $d) { ?>
+						<option value="<?php echo $d['nip']?>"> <?php echo $d['nama']?>&nbsp;(<?php echo $d['jabatan_pegawai']?>)</option>
+					<?php } ?>		
+				</select>	
+			</td>
+          </tr>
+        </table>
+		<?php
+			}
+		?>
+		
+		<table class="table table-bordered">  
+          <tr>
+            <td colspan="12"><center><h4>CHECK LIST</h4></center></td>
+          </tr>
+          <tr>
+            <td colspan="12"><center><h4>Penyelesaian Penugasan Perencanaan Pengawasan</h4></center></td>
+          </tr>
+          <tr>
+            <td><div align="center">No.</div></td>
+            <td>Jenis Pekerjaan Yang Harus Dilakukan</td>
+            <td><div align="center">Sudah/Belum</div></td>
+          </tr>
+          <tr>
+            <td><div align="center">1.</div></td>
+            <td>Sudahkah  dibuat  kartu  penugasan</td>
+            <td>
+				<select class="form-control" name="kp" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>	
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center">2.</div></td>
+            <td>Sudahkah  ditetapkan  Jenis,  tujuan   dan sasaran   penugasan serta penaksiran Resiko Segmen Kegiatan</td>
+            <td>
+				<select class="form-control" name="jenis_tujuan_sasaran" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center">3.</div></td>
+            <td>Apakah   data-data  obyek   pengawasan  berikut  sudah  diperoleh:</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>1)  Misi,  tujuan   dan  rencana   obyek   pengawasan</td>
+            <td>
+				<select class="form-control" name="misi_tujuan" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>2)   Informasi   organisasi</td>
+            <td>
+				<select class="form-control" name="informasi" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>3)  LHP  terakhir</td>
+            <td>
+				<select class="form-control" name="lhp_terakhir" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>4)   LHP  Auditor   Ekstern</td>
+            <td>
+				<select class="form-control" name="lhp_ekstern" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>5)   Ketentuan  perundangan  terkait   obyek   pengawasan</td>
+            <td>
+				<select class="form-control" name="perundangan" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center">4.</div></td>
+            <td>Apakah   sudah  dibuat  kertas   kerja  perencanaan  penugasan pengawasan</td>
+            <td>
+				<select class="form-control" name="perencanaan_penugasan" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center">5.</div></td>
+            <td>Jika  sudah  dibuat  perencanaan,  apakah  pada  perencanaan terdapat   :</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>1)  Identifikasi  risiko  organisasi  obyek   pengawasan  sebagai     TAO dan  fokus  audit  (khusus   penugasan  audit)</td>
+            <td>
+				<select class="form-control" name="tao_fao" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>2)   Program   Kerja  Pengawasan</td>
+            <td>
+				<select class="form-control" name="program_pengawasan" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center"></div></td>
+            <td>3)  Anggaran  waktu   Penugasan</td>
+            <td>
+				<select class="form-control" name="anggaran_waktu" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+          <tr>
+            <td><div align="center">6.</div></td>
+            <td>Apakah kertas kerja perencanaan pengawasan telah selesai dikerjakan</td>
+            <td>
+				<select class="form-control form-control-sm" name="perencanaan_pengawasan_selesai" >																	
+					<?php foreach ($cek as $d) { ?>
+						<option value="<?php echo $d['keterangan']?>"> <?php echo $d['keterangan']?></option>
+					<?php } ?>		
+				</select>
+			</td>
+          </tr>
+        </table>
+	
+			<tr>
+				<td></td><td colspan="2"> 
+					<input type="submit" name="submit" value="simpan" class="btn btn-danger  btn-sm">
+				</td>
+			</tr>
+		</table>	
+	</form>
+			<?php
+				}
+			?>		
+						
+		</div>
+	</div>
